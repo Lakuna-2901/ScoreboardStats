@@ -18,7 +18,7 @@ import org.bukkit.plugin.messaging.PluginMessageListener;
 public class BungeeCordVariables extends DefaultReplacers<Plugin> implements PluginMessageListener, Runnable {
 
     private static final int UPDATE_INTERVAL = 20 * 30;
-    private static final String BUNGEE_CHANNEL = "BungeeCord";
+    private static final String BUNGEE_CHANNEL = "bungeecord:main";
 
     private int onlinePlayers;
 

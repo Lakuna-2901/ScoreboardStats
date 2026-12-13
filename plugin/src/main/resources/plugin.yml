@@ -1,58 +1,42 @@
-# project data for Bukkit in order to register our plugin with all it components
-# ${project.name} are variables from Maven (pom.xml) which will be replaced after the build
-name: ${project.name}
+name: ScoreboardStats
 version: ${project.version}
-main: ${project.groupId}.${project.parent.artifactId}.${project.name}
-
-# meta data for plugin managers
+main: com.github.games647.scoreboardstats.ScoreboardStats
+api-version: '1.21'
 website: ${project.url}
-dev-url: ${project.url}
 description: |
     ${project.description}
 
-# Required for the packets
-depend: [ProtocolLib]
-
-# depending on them - load after them to make sure they are initialized
 softdepend:
-    - InSigns
-    # Replacer dependencies
-    - PlaceholderAPI
-    - mcMMO
     - Vault
-    - SimpleClans
-    - Factions
-    - Heroes
-    - uSkyBlock
-    - PlayerPoints
-    - Craftconomy3
-    - ASkyBlock
+    - PlaceholderAPI
 
-# Root commands to register automatically to Bukkit
 commands:
-  # choose a unique name in order to register it successfully
-  ${project.artifactId}:
-    description: 'Root command for all commands in ${project.name}'
+  scoreboardstats:
+    description: 'Root command for all commands in ScoreboardStats'
     aliases: [side, ss, sb, board, sidebar]
 
-# Permission management
 permissions:
-  ${project.artifactId}.admin:
+  scoreboardstats.admin:
     children:
-      ${project.artifactId}.reload: true
-      ${project.artifactId}.sign: true
-      ${project.artifactId}.use: true
-      ${project.artifactId}.hide: true
-  ${project.artifactId}.member:
+      scoreboardstats.reload: true
+      scoreboardstats.sign: true
+      scoreboardstats.use: true
+      scoreboardstats.hide: true
+      scoreboardstats.command.toggle: true
+  scoreboardstats.member:
     default: true
     children:
-      ${project.artifactId}.use: true
-      ${project.artifactId}.hide: true
-  ${project.artifactId}.use:
+      scoreboardstats.use: true
+      scoreboardstats.hide: true
+      scoreboardstats.command.toggle: true
+  scoreboardstats.use:
     description: 'Sender is allowed to see the scoreboard'
-  ${project.artifactId}.sign:
+  scoreboardstats.sign:
     description: 'Sender can make signs with variables on it'
-  ${project.artifactId}.reload:
+  scoreboardstats.reload:
     description: 'Sender can perform a plugin reload'
-  ${project.artifactId}.hide:
+  scoreboardstats.hide:
     description: 'Sender can toggle the scoreboard'
+  scoreboardstats.command.toggle:
+    description: 'Sender can toggle the scoreboard'
+    default: true

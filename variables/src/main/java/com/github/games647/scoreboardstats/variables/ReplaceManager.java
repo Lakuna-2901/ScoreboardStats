@@ -118,9 +118,10 @@ public class ReplaceManager extends ReplacerAPI {
 
                 Constructor<DefaultReplacers<?>> cons = replacerClass.getConstructor(ReplacerAPI.class, Plugin.class);
                 cons.newInstance(this, replacerPlugin).register();
+                return true;
             }
 
-            return true;
+            return false;
         } catch (Exception | LinkageError replacerException) {
             //only catch this throwable, because they could probably happened
             logger.warn("Cannot register replacer", replacerException);

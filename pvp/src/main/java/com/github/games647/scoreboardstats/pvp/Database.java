@@ -259,7 +259,9 @@ public class Database {
                 save(toSave);
             }
 
-            dataSource.close();
+            if (dataSource != null) {
+                dataSource.close();
+            }
         } finally {
             //Make rally sure we remove all even on error
             Bukkit.getOnlinePlayers()
@@ -298,7 +300,7 @@ public class Database {
             return;
         }
 
-        Bukkit.getScheduler().runTaskTimerAsynchronously(plugin, this::updateTopList, 20 * 60 * 5, 0);
+        Bukkit.getScheduler().runTaskTimerAsynchronously(plugin, this::updateTopList, 20 * 60 * 5, 20 * 60 * 5);
         Bukkit.getScheduler().runTaskTimerAsynchronously(plugin, () -> {
             Future<Collection<? extends Player>> syncPlayers = Bukkit.getScheduler()
                     .callSyncMethod(plugin, Bukkit::getOnlinePlayers);
@@ -393,10 +395,7 @@ public class Database {
     }
 
     private void registerEvents() {
-        if (Bukkit.getPluginManager().isPluginEnabled("InSigns")) {
-            //Register this listener if InSigns is available
-            Bukkit.getPluginManager().registerEvents(new SignListener(plugin, this), plugin);
-        }
+        //The InSigns sign listener is not part of this port (InSigns is gone).
 
         ReplaceManager replaceManager = ReplaceManager.getInstance();
         replaceManager.register(newVariable("kills", PlayerStats::getKills));
@@ -410,7 +409,7 @@ public class Database {
     }
 
     private Replacer newVariable(String variable, Function<PlayerStats, Integer> fct) {
-        return new Replacer(plugin, "kills")
+        return new Replacer(plugin, variable)
                 .scoreSupply(player -> getStats(player)
                         .map(fct)
                         .orElse(-1));

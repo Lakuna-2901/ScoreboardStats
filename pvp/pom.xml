@@ -1,56 +1,44 @@
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
     <parent>
         <groupId>com.github.games647</groupId>
         <artifactId>scoreboardstats-parent</artifactId>
-        <version>1.0.0</version>
+        <version>1.0.0-lakuna.1</version>
     </parent>
-
     <artifactId>scoreboardstats-pvp</artifactId>
     <packaging>jar</packaging>
 
-    <repositories>
-        <!--Github releases automatic maven repo-->
-        <repository>
-            <id>jitpack.io</id>
-            <url>https://jitpack.io</url>
-        </repository>
-    </repositories>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <!-- InSigns (IndividualSigns) is gone; source kept for reference -->
+                        <exclude>**/SignListener.java</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 
     <dependencies>
         <dependency>
             <groupId>com.github.games647</groupId>
             <artifactId>scoreboardstats-variables</artifactId>
-            <version>1.0.0</version>
+            <version>${project.version}</version>
         </dependency>
-
         <dependency>
             <groupId>com.github.games647</groupId>
             <artifactId>scoreboardstats-config</artifactId>
-            <version>1.0.0</version>
+            <version>${project.version}</version>
         </dependency>
-
-        <!--Database pooling-->
         <dependency>
             <groupId>com.zaxxer</groupId>
             <artifactId>HikariCP</artifactId>
-            <version>2.7.1</version>
-        </dependency>
-
-        <!--stats on signs-->
-        <dependency>
-            <groupId>com.github.blablubbabc</groupId>
-            <artifactId>IndividualSigns</artifactId>
-            <version>91ea396307</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>*</groupId>
-                    <artifactId>*</artifactId>
-                </exclusion>
-            </exclusions>
-            <optional>true</optional>
+            <version>5.1.0</version>
         </dependency>
     </dependencies>
 </project>

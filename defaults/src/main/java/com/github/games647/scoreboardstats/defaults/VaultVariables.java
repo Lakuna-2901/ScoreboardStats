@@ -43,6 +43,6 @@ public class VaultVariables extends DefaultReplacers<Plugin> {
     }
 
     private int getBalance(Player player) {
-        return NumberConversions.round(economy.getBalance(player, player.getWorld().getName()));
+        return NumberConversions.round(economy.getBalance(player));
     }
 }

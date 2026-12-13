@@ -42,7 +42,7 @@ public class Settings extends CommentedYaml {
     @ConfigNode(path = "Temp-Scoreboard.Interval-show")
     private static int tempShow;
 
-    @ConfigNode(path = "Temp-Scoreboard.Interval-Disappear")
+    @ConfigNode(path = "Temp-Scoreboard.Interval-disappear")
     private static int tempDisappear;
 
     private static Set<String> disabledWorlds;
@@ -146,11 +146,17 @@ public class Settings extends CommentedYaml {
         super.loadConfig();
 
         //This set only changes after another call to loadConfig so this set can be immutable
-        disabledWorlds = ImmutableSet.copyOf(config.getStringList("disabled-disabledWorlds"));
+        disabledWorlds = ImmutableSet.copyOf(config.getStringList("disabled-worlds"));
 
+        if (tempTitle == null) {
+            tempTitle = "Top";
+        }
+        if (tempColor == null) {
+            tempColor = "";
+        }
         tempTitle = trimLength(tempTitle, 32);
 
-        String title = config.getString("Scoreboard.Title");
+        String title = config.getString("Scoreboard.Title", "Stats");
         mainScoreboard = new SidebarConfig(trimLength(title, 32));
         //Load all normal scoreboard variables
         loadItems(config.getConfigurationSection("Scoreboard.Items"));
@@ -158,7 +164,13 @@ public class Settings extends CommentedYaml {
         //temp-scoreboard
         tempScoreboard = tempScoreboard && pvpStats;
         topItems = checkItems(topItems);
+        if (topType == null) {
+            topType = "kills";
+        }
         topType = topType.replace("%", "");
+        if (interval <= 0) {
+            interval = 2;
+        }
     }
 
     private String trimLength(String check, int limit) {
@@ -192,6 +204,10 @@ public class Settings extends CommentedYaml {
     private void loadItems(ConfigurationSection config) {
         //clear all existing items
         mainScoreboard.clear();
+        if (config == null) {
+            logger.info(MIN_ITEMS, "scoreboard");
+            return;
+        }
 
         //not implemented yet in compatibility mode
         int maxLength = 40;
@@ -203,7 +219,7 @@ public class Settings extends CommentedYaml {
             }
 
             String displayName = trimLength(key, maxLength);
-            String value = config.getString(key);
+            String value = config.getString(key, "");
             if (displayName.contains("%")) {
                 String variable = "";
 //                mainScoreboard.addVariableItem(true, variable, displayName, value);

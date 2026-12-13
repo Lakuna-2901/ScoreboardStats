@@ -6,7 +6,7 @@
 #  Username: 'bukkit'
 #  Password: 'xyz'
 #  Isolation: 'SERIALIZABLE'
-#  Driver: 'com.mysql.jdbc.Driver'
+#  Driver: 'com.mysql.cj.jdbc.Driver'
 #  Url: 'jdbc:mysql://IP:PORT/databaseName'
 #  Timeout: 1000
 
@@ -15,6 +15,6 @@ SQL-Settings:
   Password: 'walrus'
   Driver: 'org.sqlite.JDBC'
   # If you use mysql, delete org.sqlite.JDBC, comment out
-  # Driver: 'com.mysql.jdbc.Driver'
+  # Driver: 'com.mysql.cj.jdbc.Driver'
   Url: 'jdbc:sqlite:{DIR}{NAME}.db'
   tablePrefix: ''

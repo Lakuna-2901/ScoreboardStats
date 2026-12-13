@@ -57,6 +57,7 @@ public class SidebarConfig {
     }
 
     public void clear() {
+        itemsByName.clear();
         itemsByVariable.clear();
     }
 

@@ -72,7 +72,7 @@ class CommentedYaml {
         config = getConfigFromDisk();
 
         for (Field field : getClass().getDeclaredFields()) {
-            if (Modifier.isTransient(field.getModifiers())
+            if (Modifier.isTransient(field.getModifiers()) || Modifier.isFinal(field.getModifiers())
                     || !field.getType().isPrimitive() && field.getType() != String.class) {
                 continue;
             }

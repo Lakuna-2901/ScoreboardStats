@@ -5,7 +5,6 @@ import com.github.games647.scoreboardstats.ScoreboardStats;
 
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.scoreboard.DisplaySlot;
 
 /**
  * Change the visibility of the scoreboard
@@ -32,7 +31,7 @@ public class ToggleCommand extends CommandHandler {
         if (refreshTask.contains(player)) {
             if ("hide".equals(subCommand) || "toggle".equals(subCommand)) {
                 refreshTask.remove(player);
-                player.getScoreboard().clearSlot(DisplaySlot.SIDEBAR);
+                plugin.getScoreboardManager().unregister(player);
                 player.sendMessage(TOGGLE_MSG);
             }
         } else if ("show".equals(subCommand) || "toggle".equals(subCommand)) {

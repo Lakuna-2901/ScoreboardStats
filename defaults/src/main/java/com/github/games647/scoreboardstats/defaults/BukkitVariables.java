@@ -6,6 +6,7 @@ import com.github.games647.scoreboardstats.variables.ReplacerAPI;
 
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.util.NumberConversions;
 
@@ -37,7 +38,7 @@ public class BukkitVariables extends DefaultReplacers<Plugin> {
         register("leggings").scoreSupply(player -> calculateDurability(player.getInventory().getLeggings()));
         register("chestplate").scoreSupply(player -> calculateDurability(player.getInventory().getChestplate()));
 
-        register("chestplate").scoreSupply(player -> (int) player.getWorld().getTime());
+        register("time").scoreSupply(player -> (int) player.getWorld().getTime());
     }
 
     private int calculateDurability(ItemStack item) {
@@ -46,7 +47,9 @@ public class BukkitVariables extends DefaultReplacers<Plugin> {
             return 0;
         } else {
             //calculate in percent
-            return item.getDurability() * 100 / item.getType().getMaxDurability();
+            int damage = item.getItemMeta() instanceof Damageable damageable
+                    ? damageable.getDamage() : 0;
+            return damage * 100 / item.getType().getMaxDurability();
         }
     }
 }

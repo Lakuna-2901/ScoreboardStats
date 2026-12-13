@@ -5,7 +5,7 @@ import com.google.common.collect.Maps;
 
 import java.util.Map;
 
-import org.apache.commons.lang.mutable.MutableInt;
+import org.apache.commons.lang3.mutable.MutableInt;
 import org.bukkit.entity.Player;
 
 /**
@@ -66,10 +66,9 @@ public class RefreshTask implements Runnable {
      * @param request the player that should be added.
      */
     public void addToQueue(Player request) {
-        if (queue.containsKey(request)) {
-            //check if it isn't already in the queue
-            queue.put(request, new MutableInt(20 * Settings.getInterval()));
-        }
+        //check if it isn't already in the queue; 0 so the first
+        //update (and sidebar creation) happens on the next tick
+        queue.putIfAbsent(request, new MutableInt(0));
     }
 
     /**

@@ -2,33 +2,24 @@ package com.github.games647.scoreboardstats.variables;
 
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.plugin.SimplePluginManager;
-import org.bukkit.plugin.messaging.StandardMessenger;
-import org.bukkit.scheduler.BukkitScheduler;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.bukkit.plugin.PluginManager;
+import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 import org.mockito.Mockito;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
 import org.slf4j.LoggerFactory;
 
-@PrepareForTest({Bukkit.class, SimplePluginManager.class, Plugin.class})
-@RunWith(PowerMockRunner.class)
 public class ReplaceManagerTest {
 
-    private static final String SAMPLE_VARIABLE = "sample";
-
     @Test
-    public void testUnregister() throws Exception {
-        PowerMockito.mockStatic(Bukkit.class);
-        Mockito.when(Bukkit.getPluginManager()).thenReturn(PowerMockito.mock(SimplePluginManager.class));
-        Mockito.when(Bukkit.getMessenger()).thenReturn(PowerMockito.mock(StandardMessenger.class));
-        Mockito.when(Bukkit.getScheduler()).thenReturn(PowerMockito.mock(BukkitScheduler.class));
+    public void testUnregister() {
+        Plugin plugin = Mockito.mock(Plugin.class);
+        Mockito.when(plugin.getName()).thenReturn("ScoreboardStats");
 
-        Plugin plugin = PowerMockito.mock(Plugin.class);
+        try (MockedStatic<Bukkit> bukkit = Mockito.mockStatic(Bukkit.class)) {
+            bukkit.when(Bukkit::getPluginManager).thenReturn(Mockito.mock(PluginManager.class));
 
-        ReplaceManager replaceManager = new ReplaceManager(null, plugin, LoggerFactory.getLogger("test"));
-        replaceManager.register(new Replacer(plugin, "test").scoreSupply(() -> 1));
+            ReplaceManager replaceManager = new ReplaceManager(null, plugin, LoggerFactory.getLogger("test"));
+            replaceManager.register(new Replacer(plugin, "test").scoreSupply(() -> 1));
+        }
     }
 }
